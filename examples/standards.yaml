@@ -1,0 +1,6 @@
+rules:
+  # Our cost reports need this, so it blocks here.
+  TF002:
+    level: block
+    tags: [owner, environment]
+  K8S005: off

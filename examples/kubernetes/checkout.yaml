@@ -1,0 +1,24 @@
+# A deliberately poor manifest.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+  namespace: shop
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: checkout}
+  template:
+    metadata:
+      labels: {app: checkout}
+    spec:
+      containers:
+        - name: app
+          image: registry.example.com:5000/shop/checkout
+          env:
+            - name: DB_PASSWORD
+              value: not-a-real-password
+            - name: TOKEN_URL
+              value: https://login.example.com/token
+          resources:
+            limits: {cpu: 500m}
